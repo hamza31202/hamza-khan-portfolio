@@ -9,7 +9,9 @@ projects across real estate, SaaS and e-commerce.
 - Single-page portfolio: hero, about/what I do, experience, skills,
   selected projects and contact
 - Featured Next.js applications with live demo and source-code links
-- SEO metadata with Open Graph and Twitter cards
+- SEO metadata with Open Graph and Twitter cards, a canonical URL,
+  generated `/sitemap.xml` and `/robots.txt`, and schema.org Person
+  JSON-LD linking the GitHub and LinkedIn profiles (`lib/site.js`)
 - Accessible by default: skip link, semantic landmarks, labelled navigation,
   visible focus states and reduced-motion support
 - Fully responsive, hand-written CSS (no UI framework)
@@ -33,6 +35,7 @@ projects across real estate, SaaS and e-commerce.
 ```bash
 npm install
 npm run dev     # http://localhost:3000
+npm test        # unit tests (node:test, no extra dependencies)
 npm run build   # production build
 npm start       # serve the production build
 ```
@@ -47,13 +50,18 @@ hamza-khan-portfolio/
 │   ├── layout.js       # metadata, header/footer shell
 │   ├── page.js         # hero, about, experience, skills, projects, contact
 │   ├── globals.css     # all styling
+│   ├── sitemap.js      # generated /sitemap.xml
+│   ├── robots.js       # generated /robots.txt
 │   └── not-found.js
 ├── components/
 │   ├── Header.js       # sticky nav
 │   ├── Footer.js
 │   └── ProjectCard.js
 ├── lib/
-│   └── data.js         # profile, services, experience, skills, projects
+│   ├── data.js         # profile, services, experience, skills, projects
+│   └── site.js         # canonical URL, sitemap/robots/JSON-LD builders
+├── tests/
+│   └── seo.test.js     # SEO helper unit tests
 └── public/
     └── images/hero.jpg
 ```

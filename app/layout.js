@@ -1,9 +1,12 @@
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { SITE_URL, buildPersonJsonLd } from "@/lib/site";
 
 export const metadata = {
-  metadataBase: new URL("https://hamzakhan-com.netlify.app"),
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
   title: "Muhammad Hamza Khan — Full-Stack Developer (Frontend-Focused)",
   description:
     "Portfolio of Muhammad Hamza Khan, a full-stack developer (frontend-focused) working with React.js, Next.js and WordPress. 50+ web projects across real estate, SaaS and e-commerce, with a focus on performance, technical SEO and clean user interfaces.",
@@ -37,6 +40,12 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(buildPersonJsonLd()),
+          }}
+        />
         <a className="skip-link" href="#main">
           Skip to content
         </a>
